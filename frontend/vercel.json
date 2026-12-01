@@ -1,0 +1,16 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/:path*",
+            "destination": "https://Biometric-Attendence-System.onrender.com/api/:path*"
+        },
+        {
+            "source": "/actuator/health",
+            "destination": "https://Biometric-Attendence-System.onrender.com/actuator/health"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}
