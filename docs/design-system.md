@@ -26,10 +26,10 @@ Sumber identitas brand: audit CSS, logo, dan teks situs [takkasteel.com](https:/
 | Font isi | Open Sans 400–600 | Sama |
 | Label kecil | HURUF KAPITAL, jarak huruf lebar | Label kolom tabel, eyebrow, label KPI |
 | Tombol | Pill (radius penuh), Poppins 600 | Sama |
-| Logo | Atap chevron emas (tekstur logam) + huruf T biru dari garis vertikal | Motif garis vertikal ("motif spandek") dan garis emas |
+| Logo | Atap chevron emas (tekstur logam) + huruf T biru dari garis vertikal | Logo resmi Takka Steel (RGB, varian gelap/terang dan mark 1:1 di `public/brand/`) |
 | Slogan | "Harga Minimum, Kualitas Premium" | Tidak ditampilkan di aplikasi, hanya acuan nada |
 
-> Font wordmark di logo berupa gambar dan belum bisa dipastikan (paling mirip Poppins ExtraBold/Black). File logo vektor (SVG) perlu diminta ke klien, lihat [Pertanyaan terbuka](#13-pertanyaan-terbuka).
+> Logo resmi telah diintegrasikan dari berkas `Logo Takka Steel.zip` ke `frontend/public/brand/` untuk komponen `BrandMark`, `Wordmark`, dan Favicon.
 
 ## 3. Peta gaya per elemen
 
@@ -453,7 +453,7 @@ Pertanyaan ini juga dicatat di [pertanyaan-terbuka.md](pertanyaan-terbuka.md).
 - `FormDialog`: bottom sheet di HP, label "(wajib)", dan error per field dengan ikon.
 - Login (Steel Premium + kartu glass), Ganti password, Dashboard (Bento), Profil, dan Audit log (tabel padat).
 
-**Belum diterapkan:** mode gelap (token sudah ada, tombol pilihannya belum), header dan kolom lengket pada tabel padat, logo resmi (masih tanda sementara di `components/Brand.tsx`), dan komponen untuk fase berikutnya (badge status absensi, rekap bulanan, penggajian, strip hazard pada peringatan).
+**Belum diterapkan:** mode gelap (token sudah ada, tombol pilihannya belum), header dan kolom lengket pada tabel padat, dan komponen untuk fase berikutnya (badge status absensi, rekap bulanan, penggajian, strip hazard pada peringatan). Logo resmi Takka Steel telah diterapkan penuh pada 2026-11-20.
 
 **File yang berubah:**
 

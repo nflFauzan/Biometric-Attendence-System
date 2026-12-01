@@ -335,6 +335,8 @@ Yang perlu dipastikan dengan client: apakah nilai ini cukup, dan apakah perlu at
 - Apakah tersedia panduan brand resmi selain website Takka Steel?
 - Apakah ada warna, font, atau aturan visual yang wajib dipertahankan?
 
+**Status (2026-11-20): SELESAI.** Berkas arsip resmi `Logo Takka Steel.zip` telah disediakan oleh klien. Varian RGB resmi (mark 1:1 dan horizontal lockup untuk latar terang maupun gelap) telah dipangkas (*tight cropped*), dioptimasi, dan diintegrasikan ke `frontend/public/brand/`, menggantikan tanda sementara di `Brand.tsx` dan `feedback.tsx`.
+
 **Indikasi dokumen AS-IS (2026-10-22, belum dikonfirmasi):** Kop laporan memakai tulisan "TAKKA STEEL" dengan garis biru. Lihat [dokumen-as-is.md](dokumen-as-is.md).
 
 ### Q-025. Nama aplikasi dan mode tampilan

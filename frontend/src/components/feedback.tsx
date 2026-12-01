@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react'
+import { AlertCircle, Inbox } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -14,14 +14,16 @@ export function ErrorAlert({ message, className }: { message: string; className?
   )
 }
 
-/** Keadaan kosong: ikon motif spandek, satu kalimat, dan satu aksi (§6.13). */
+/** Keadaan kosong: ikon semantik netral, satu kalimat, dan satu aksi (§6.13). */
 export function EmptyState({ message, action }: { message: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
-      <span aria-hidden="true" className="relative block h-12 w-16 overflow-hidden rounded-md bg-steel-100 dark:bg-secondary">
-        <span className="absolute inset-x-0 top-0 h-1 bg-gold-500" />
-        <span className="motif-spandek absolute inset-x-2 top-2.5 bottom-2 text-steel-300 [background-size:8px_100%]" />
-      </span>
+      <div
+        aria-hidden="true"
+        className="flex size-12 items-center justify-center rounded-xl bg-steel-100/80 text-muted-foreground/70 shadow-xs ring-1 ring-black/5 dark:bg-secondary/60 dark:text-muted-foreground/50 dark:ring-white/10"
+      >
+        <Inbox className="size-6 stroke-[1.75]" />
+      </div>
       <p className="text-sm text-muted-foreground">{message}</p>
       {action}
     </div>
