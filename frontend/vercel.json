@@ -2,11 +2,11 @@
     "rewrites": [
         {
             "source": "/api/:path*",
-            "destination": "https://Biometric-Attendence-System.onrender.com/api/:path*"
+            "destination": "https://biometric-attendence-system-aicx.onrender.com/api/:path*"
         },
         {
             "source": "/actuator/health",
-            "destination": "https://Biometric-Attendence-System.onrender.com/actuator/health"
+            "destination": "https://biometric-attendence-system-aicx.onrender.com/actuator/health"
         },
         {
             "source": "/(.*)",
