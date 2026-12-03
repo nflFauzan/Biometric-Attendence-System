@@ -188,6 +188,48 @@ export function MoreDockIcon({ className, ...props }: DockIconProps) {
   )
 }
 
+export function EmployeesDockIcon({ className, ...props }: DockIconProps) {
+  const id = 'td-emp'
+  return (
+    <svg viewBox="0 0 64 64" className={className} {...props}>
+      <SquircleBase id={id} topColor="#c5e3ff" bottomColor="#5f9df0" rimColor="#143b7a" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${id}-bg)`} />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${id}-gloss)`} />
+      <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.5" />
+
+      <g filter={`url(#${id}-shadow)`}>
+        {/* Back person */}
+        <circle cx="41" cy="24" r="6" fill="#e2efff" />
+        <path d="M33 44.5 C33 37.5 37 34.5 42 34.5 C47 34.5 50 37.5 50 44.5 A2 2 0 0 1 48 46.5 H35 A2 2 0 0 1 33 44.5 Z" fill="#e2efff" />
+        {/* Front person */}
+        <circle cx="26" cy="23.5" r="7.5" fill="#ffffff" />
+        <path d="M13.5 46.5 C13.5 37.8 19.2 33.5 26 33.5 C32.8 33.5 38.5 37.8 38.5 46.5 A2.5 2.5 0 0 1 36 49 H16 A2.5 2.5 0 0 1 13.5 46.5 Z" fill="#ffffff" />
+      </g>
+    </svg>
+  )
+}
+
+export function SettingsDockIcon({ className, ...props }: DockIconProps) {
+  const id = 'td-set'
+  return (
+    <svg viewBox="0 0 64 64" className={className} {...props}>
+      <SquircleBase id={id} topColor="#d6dfec" bottomColor="#7a90b3" rimColor="#1c2c47" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${id}-bg)`} />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${id}-gloss)`} />
+      <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.5" />
+
+      <g filter={`url(#${id}-shadow)`}>
+        <path
+          d="M28.8 14 H35.2 L36.6 19.1 A13.5 13.5 0 0 1 40.3 20.6 L44.9 18 L49.4 22.5 L46.8 27.1 A13.5 13.5 0 0 1 48.3 30.8 L53.4 32.2 V38.6 L48.3 40 A13.5 13.5 0 0 1 46.8 43.7 L49.4 48.3 L44.9 52.8 L40.3 50.2 A13.5 13.5 0 0 1 36.6 51.7 L35.2 56.8 H28.8 L27.4 51.7 A13.5 13.5 0 0 1 23.7 50.2 L19.1 52.8 L14.6 48.3 L17.2 43.7 A13.5 13.5 0 0 1 15.7 40 L10.6 38.6 V32.2 L15.7 30.8 A13.5 13.5 0 0 1 17.2 27.1 L14.6 22.5 L19.1 18 L23.7 20.6 A13.5 13.5 0 0 1 27.4 19.1 Z"
+          transform="translate(0 -3.4)"
+          fill="#ffffff"
+        />
+        <circle cx="32" cy="32" r="7.2" fill="#f5ce02" stroke="#1c2c47" strokeOpacity="0.2" strokeWidth="1.5" />
+      </g>
+    </svg>
+  )
+}
+
 const DOCK_ICON_BY_PATH: Record<string, ComponentType<DockIconProps>> = {
   '/': HomeDockIcon,
   '/beranda': HomeDockIcon,
@@ -196,6 +238,8 @@ const DOCK_ICON_BY_PATH: Record<string, ComponentType<DockIconProps>> = {
   '/izin': LeaveDockIcon,
   '/izin-saya': LeaveDockIcon,
   '/gaji': PayrollDockIcon,
+  '/karyawan': EmployeesDockIcon,
+  '/pengaturan': SettingsDockIcon,
   '/profil': ProfileDockIcon,
 }
 

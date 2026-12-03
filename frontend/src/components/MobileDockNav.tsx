@@ -21,7 +21,7 @@ export function MobileDockNav({ items, onOpenMore }: MobileDockNavProps) {
   return (
     <nav
       aria-label="Menu bawah"
-      className="takka-dock-stage fixed inset-x-0 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-30 px-3 md:hidden"
+      className="takka-dock-stage fixed inset-x-0 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-30 flex items-center justify-center px-3 md:hidden"
     >
       <div className="takka-dock" role="toolbar" aria-label="Navigasi cepat">
         <div className="takka-dock__row">

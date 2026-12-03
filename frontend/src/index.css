@@ -328,207 +328,247 @@
 /*
  * From Uiverse.io by ParasSalunke - https://uiverse.io/ParasSalunke/calm-skunk-54
  * MIT License, Copyright (c) ParasSalunke (Paras Nitin Salunke)
- * Scoped & adapted for Takka Steel mobile bottom dock.
+ * Scoped & adapted for Takka Steel mobile bottom dock + desktop rail animations.
  */
-.takka-dock-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
+@layer components {
+  .takka-dock-stage {
+    pointer-events: none;
+  }
 
-.takka-dock,
-.takka-dock * {
-  box-sizing: border-box;
-}
+  .takka-dock,
+  .takka-dock * {
+    box-sizing: border-box;
+  }
 
-.takka-dock {
-  --s: 42px;
-  --max: 1.45;
-  --gap: 4px;
-  --pad: 8px;
+  .takka-dock {
+    --s: 42px;
+    --max: 1.45;
+    --gap: 4px;
+    --pad: 8px;
 
-  pointer-events: auto;
-  position: relative;
-  display: flex;
-  width: 100%;
-  max-width: 440px;
-  padding: var(--pad) 8px calc(var(--pad) + 2px);
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 440px;
+    padding: var(--pad) 8px calc(var(--pad) + 2px);
 
-  background: color-mix(in srgb, var(--gw-surface) calc((0.25 + var(--gw-opacity) * 0.72) * 100%), transparent);
-  -webkit-backdrop-filter: blur(var(--gw-blur)) saturate(var(--gw-saturation));
-  backdrop-filter: blur(var(--gw-blur)) saturate(var(--gw-saturation));
+    background: color-mix(in srgb, var(--gw-surface) calc((0.25 + var(--gw-opacity) * 0.72) * 100%), transparent);
+    -webkit-backdrop-filter: blur(var(--gw-blur)) saturate(var(--gw-saturation));
+    backdrop-filter: blur(var(--gw-blur)) saturate(var(--gw-saturation));
 
-  border: 1px solid color-mix(in srgb, var(--border) 55%, rgba(255, 255, 255, 0.25));
-  border-radius: 26px;
+    border: 1px solid color-mix(in srgb, var(--border) 55%, rgba(255, 255, 255, 0.25));
+    border-radius: 26px;
 
-  box-shadow:
-    0 12px 32px -8px rgba(0, 0, 0, 0.35),
-    0 4px 12px -4px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--gw-edge) * 85%), transparent),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+    box-shadow:
+      0 12px 32px -8px rgba(0, 0, 0, 0.35),
+      0 4px 12px -4px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--gw-edge) * 85%), transparent),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 
-  isolation: isolate;
-}
+    isolation: isolate;
+  }
 
-.takka-dock::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  right: 1px;
-  height: 45%;
-  border-radius: 25px 25px 45% 45%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
-  pointer-events: none;
-  z-index: -1;
-}
+  .takka-dock::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    height: 45%;
+    border-radius: 25px 25px 45% 45%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+    pointer-events: none;
+    z-index: -1;
+  }
 
-.takka-dock__row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  width: 100%;
-  gap: var(--gap);
-}
+  .takka-dock__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    width: 100%;
+    gap: var(--gap);
+  }
 
-.takka-dock__item {
-  --k: 1;
-  --shadow-y: 2px;
-  --shadow-b: 4px;
+  .takka-dock__item {
+    --k: 1;
+    --shadow-y: 2px;
+    --shadow-b: 4px;
 
-  position: relative;
-  flex: 1 1 0%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 3px;
-  padding: 2px 2px 4px;
-  cursor: pointer;
-  z-index: 10;
-  color: var(--muted-foreground);
-  text-decoration: none;
-  background: transparent;
-  border: 0;
-  transform-origin: bottom center;
-  transition:
-    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.2s ease;
-}
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    padding: 2px 2px 4px;
+    cursor: pointer;
+    z-index: 10;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    transform-origin: bottom center;
+    transition:
+      transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.2s ease;
+  }
 
-.takka-dock__icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--s) * var(--k));
-  height: calc(var(--s) * var(--k));
-  transition:
-    width 0.2s ease-out,
-    height 0.2s ease-out;
-}
+  .takka-dock__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--s) * var(--k));
+    height: calc(var(--s) * var(--k));
+    transition:
+      width 0.2s ease-out,
+      height 0.2s ease-out;
+  }
 
-.takka-dock__svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 var(--shadow-y) var(--shadow-b) rgba(0, 0, 0, 0.24));
-  transition: filter 0.2s ease-out, transform 0.2s ease-out;
-}
+  .takka-dock__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 var(--shadow-y) var(--shadow-b) rgba(0, 0, 0, 0.24));
+    transition: filter 0.2s ease-out, transform 0.2s ease-out;
+  }
 
-.takka-dock__label {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-heading);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
+  .takka-dock__label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
 
-.takka-dock__item--active {
-  color: var(--foreground);
-}
-
-.takka-dock__item--active .takka-dock__label {
-  color: var(--primary);
-  font-weight: 700;
-}
-
-.takka-dock__item--active .takka-dock__svg {
-  filter: drop-shadow(0 3px 6px rgba(16, 79, 166, 0.28)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
-}
-
-.takka-dock__dot {
-  display: none;
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: var(--gold);
-  box-shadow:
-    0 0 6px rgba(245, 206, 2, 0.75),
-    0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.takka-dock__item--active .takka-dock__dot {
-  display: block;
-}
-
-.takka-dock__item:active {
-  transform: translateY(-6px);
-}
-
-.takka-dock__item:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  border-radius: 14px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .takka-dock__item:hover {
-    --k: var(--max);
-    z-index: 18;
+  .takka-dock__item--active {
     color: var(--foreground);
   }
 
-  .takka-dock__item:hover + .takka-dock__item,
-  .takka-dock__item:has(+ .takka-dock__item:hover) {
-    --k: calc(1 + (var(--max) - 1) * 0.56);
-    z-index: 15;
+  .takka-dock__item--active .takka-dock__label {
+    color: var(--primary);
+    font-weight: 700;
   }
 
-  .takka-dock__item:hover + .takka-dock__item + .takka-dock__item,
-  .takka-dock__item:has(+ .takka-dock__item + .takka-dock__item:hover) {
-    --k: calc(1 + (var(--max) - 1) * 0.05);
+  .takka-dock__item--active .takka-dock__svg {
+    filter: drop-shadow(0 3px 6px rgba(16, 79, 166, 0.28)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
   }
-}
 
-@media (max-width: 374px) {
-  .takka-dock {
-    --s: 36px;
-    --gap: 2px;
-    --pad: 6px;
-    border-radius: 22px;
+  .takka-dock__dot {
+    display: none;
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--gold);
+    box-shadow:
+      0 0 6px rgba(245, 206, 2, 0.75),
+      0 1px 2px rgba(0, 0, 0, 0.35);
   }
-  .takka-dock__label {
-    font-size: 9.5px;
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .takka-dock,
-  .takka-dock__item,
-  .takka-dock__icon-wrap,
-  .takka-dock__svg {
-    transition: none !important;
+  .takka-dock__item--active .takka-dock__dot {
+    display: block;
+  }
+
+  .takka-dock__item:active {
+    transform: translateY(-6px);
+  }
+
+  .takka-dock__item:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 14px;
+  }
+
+  /* Desktop Side Rail: animasi wave vertikal bergaya MacOS Dock */
+  .takka-rail-item {
+    --rail-scale: 1;
+    transform-origin: left center;
+    transition:
+      transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .takka-rail-icon {
+    transform: scale(var(--rail-scale));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.22s ease;
+  }
+
+  .takka-rail-item:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .takka-dock__item:hover {
+      --k: var(--max);
+      z-index: 18;
+      color: var(--foreground);
+    }
+
+    .takka-dock__item:hover + .takka-dock__item,
+    .takka-dock__item:has(+ .takka-dock__item:hover) {
+      --k: calc(1 + (var(--max) - 1) * 0.56);
+      z-index: 15;
+    }
+
+    .takka-dock__item:hover + .takka-dock__item + .takka-dock__item,
+    .takka-dock__item:has(+ .takka-dock__item + .takka-dock__item:hover) {
+      --k: calc(1 + (var(--max) - 1) * 0.05);
+    }
+
+    .takka-rail-item:hover {
+      --rail-scale: 1.22;
+      transform: translateX(3px);
+    }
+
+    .takka-rail-item:hover .takka-rail-icon {
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.28));
+    }
+
+    .takka-rail-item:hover + .takka-rail-item,
+    .takka-rail-item:has(+ .takka-rail-item:hover) {
+      --rail-scale: 1.09;
+      transform: translateX(1.5px);
+    }
+  }
+
+  @media (max-width: 374px) {
+    .takka-dock {
+      --s: 36px;
+      --gap: 2px;
+      --pad: 6px;
+      border-radius: 22px;
+    }
+    .takka-dock__label {
+      font-size: 9.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .takka-dock,
+    .takka-dock__item,
+    .takka-dock__icon-wrap,
+    .takka-dock__svg,
+    .takka-rail-item,
+    .takka-rail-icon {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 }
 

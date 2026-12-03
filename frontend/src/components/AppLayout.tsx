@@ -6,6 +6,7 @@ import { useAuth } from '@/auth/AuthContext'
 import { AppBackdrop } from '@/components/AppBackdrop'
 import { BrandMark, Wordmark } from '@/components/Brand'
 import { DeviceNotifications } from '@/components/DeviceNotifications'
+import { getDockIcon } from '@/components/DockIcons'
 import { GlassAdjustModal } from '@/components/GlassAdjustModal'
 import { LeaveNotifications } from '@/components/LeaveNotifications'
 import { MobileDockNav } from '@/components/MobileDockNav'
@@ -279,6 +280,7 @@ export function AppLayout() {
 }
 
 function SidebarLink({ item }: { item: MenuItem }) {
+  const DockIcon = getDockIcon(item.path)
   return (
     <NavLink
       to={item.path}
@@ -286,15 +288,15 @@ function SidebarLink({ item }: { item: MenuItem }) {
       title={item.label}
       className={({ isActive }) =>
         cn(
-          'relative flex flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-[10.5px] leading-tight transition-all duration-200 hover:bg-white/10 hover:text-white',
-          'lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-left lg:text-sm',
+          'takka-rail-item relative flex flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-[10.5px] leading-tight hover:bg-white/15 hover:text-foreground dark:hover:text-white',
+          'lg:flex-row lg:gap-3 lg:px-3 lg:py-2 lg:text-left lg:text-sm',
           isActive
-            ? 'bg-white/15 font-semibold text-white shadow-sm before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-gold-500'
-            : 'text-foreground/80 hover:text-foreground',
+            ? 'bg-white/20 font-semibold text-foreground shadow-sm before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-gold-500 dark:bg-white/15 dark:text-white'
+            : 'text-foreground/80',
         )
       }
     >
-      <item.icon className="size-5 shrink-0" />
+      <DockIcon aria-hidden={true} className="takka-rail-icon size-8 shrink-0 lg:size-7" />
       <span>{item.label}</span>
     </NavLink>
   )
