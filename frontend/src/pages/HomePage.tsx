@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 
 const MAX_ONGOING = 3
 
-const cardClass = 'gw-panel gw-glass flex flex-col gap-3.5 rounded-[24px] border border-white/20 p-5 sm:p-6 shadow-xl backdrop-blur-xl'
+const cardClass = 'gw-panel gw-glass flex flex-col gap-3.5 rounded-[24px] border border-white/20 p-5 sm:p-6 shadow-xl'
 
 /** Beranda karyawan dengan gaya kartu kaca 21st.dev */
 export function HomePage() {

@@ -21,6 +21,32 @@ export const DEFAULT_GLASS: GlassSettings = {
   tint: '#ffffff',
 }
 
+export type GlassPresetId = 'clear' | 'frosted' | 'solid'
+
+export interface GlassPreset {
+  id: GlassPresetId
+  name: string
+  value: GlassSettings
+}
+
+export const GLASS_PRESETS: GlassPreset[] = [
+  { id: 'clear', name: 'Clear', value: { blur: 8, opacity: 0.18, saturation: 1.1, edge: 0.8, tint: '#ffffff' } },
+  { id: 'frosted', name: 'Frosted', value: DEFAULT_GLASS },
+  { id: 'solid', name: 'Solid', value: { blur: 32, opacity: 0.86, saturation: 1.0, edge: 0.35, tint: '#ffffff' } },
+]
+
+export function matchGlassPreset(settings: GlassSettings): GlassPresetId | null {
+  const eq = (a: number, b: number) => Math.abs(a - b) < 0.005
+  const found = GLASS_PRESETS.find(
+    (p) =>
+      eq(p.value.blur, settings.blur) &&
+      eq(p.value.opacity, settings.opacity) &&
+      eq(p.value.saturation, settings.saturation) &&
+      eq(p.value.edge, settings.edge),
+  )
+  return found ? found.id : null
+}
+
 export const WALLPAPER_PRESETS: WallpaperOption[] = [
   {
     id: 'cozy-studio',
@@ -84,9 +110,17 @@ export function saveGlassSettings(settings: GlassSettings): void {
     const normalized = normalizeGlass(settings)
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(normalized))
     applyGlassToDOM(normalized)
+    window.dispatchEvent(new CustomEvent('takka-glass-changed', { detail: normalized }))
   } catch {
     // Abaikan jika localStorage tidak bisa diakses
   }
+}
+
+/** Dipanggil sekali saat aplikasi mulai untuk menerapkan pengaturan kaca tersimpan ke DOM. */
+export function initGlassTheme(): GlassSettings {
+  const settings = loadGlassSettings()
+  applyGlassToDOM(settings)
+  return settings
 }
 
 export function loadWallpaper(): string {

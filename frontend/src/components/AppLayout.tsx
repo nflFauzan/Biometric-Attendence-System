@@ -1,4 +1,4 @@
-import { KeyRound, LogOut, Menu, Settings2, UserRound } from 'lucide-react'
+import { KeyRound, LogOut, Settings2, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 
@@ -8,6 +8,8 @@ import { BrandMark, Wordmark } from '@/components/Brand'
 import { DeviceNotifications } from '@/components/DeviceNotifications'
 import { GlassAdjustModal } from '@/components/GlassAdjustModal'
 import { LeaveNotifications } from '@/components/LeaveNotifications'
+import { MobileDockNav } from '@/components/MobileDockNav'
+import { RealtimeClock } from '@/components/RealtimeClock'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -64,8 +66,8 @@ export function AppLayout() {
       {/* Floating Islands Workspace Container */}
       <div className="gw-workspace mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3.5 p-3 sm:gap-4 sm:p-5 lg:p-6">
         {/* Floating Topbar */}
-        <header className="gw-topbar gw-glass sticky top-2 z-30 flex items-center justify-between gap-3 rounded-[20px] px-4 py-3 shadow-lg backdrop-blur-xl sm:px-5 sm:py-3.5">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="gw-topbar gw-glass sticky top-2 z-30 flex items-center justify-between gap-2 rounded-[20px] shadow-lg sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <BrandMark className="sm:hidden" />
             <Wordmark tone="dark" className="hidden sm:flex" />
             {trail && (
@@ -81,18 +83,21 @@ export function AppLayout() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <RealtimeClock />
+
             {/* Tombol Atur Kaca 21st.dev */}
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setAdjustGlassOpen(true)}
-              className="h-8 gap-1.5 rounded-full border-white/20 bg-white/10 px-3 text-xs font-medium text-foreground backdrop-blur-md hover:bg-white/20"
+              aria-label="Atur Kaca"
+              className="h-8 gap-1.5 rounded-full border-border/50 bg-secondary/45 px-2.5 text-xs font-medium text-foreground hover:bg-secondary/70 sm:px-3 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20"
               title="Atur transparansi, blur, dan wallpaper kaca"
             >
-              <Settings2 className="size-3.5 text-gold-400" />
-              <span>Atur Kaca</span>
+              <Settings2 className="size-3.5 text-gold-500" />
+              <span className="hidden sm:inline">Atur Kaca</span>
             </Button>
 
             <ThemeToggle />
@@ -106,7 +111,7 @@ export function AppLayout() {
 
             <span
               aria-hidden="true"
-              className="grid size-9 place-items-center rounded-full bg-steel-100 font-heading text-xs font-bold text-primary dark:bg-secondary dark:text-foreground shadow-sm"
+              className="hidden size-9 place-items-center rounded-full bg-steel-100 font-heading text-xs font-bold text-primary shadow-sm sm:grid dark:bg-secondary dark:text-foreground"
             >
               {initials(displayName)}
             </span>
@@ -161,37 +166,17 @@ export function AppLayout() {
           </aside>
 
           {/* Main Floating Workspace Card */}
-          <main className="gw-panel gw-glass min-w-0 flex-1 rounded-[27px] p-4 sm:p-6 lg:p-7 shadow-2xl relative overflow-hidden flex flex-col pb-24 md:pb-6">
+          <main className="gw-panel gw-glass relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[27px] p-3.5 pb-[calc(6.75rem+env(safe-area-inset-bottom))] shadow-2xl sm:p-6 md:pb-6 lg:p-7">
             <Outlet />
           </main>
         </div>
       </div>
 
-      {/* Floating Bottom Mobile Dock */}
-      <nav
-        aria-label="Menu bawah"
-        className="gw-dock gw-glass fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-md rounded-[24px] p-1 shadow-2xl md:hidden border border-white/15 backdrop-blur-2xl"
-      >
-        <ul className="flex items-center justify-around">
-          {menu
-            .filter((item) => item.mobile)
-            .map((item) => (
-              <li key={item.path} className="min-w-0 flex-1">
-                <BottomLink item={item} />
-              </li>
-            ))}
-          <li className="min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={() => setMoreOpen(true)}
-              className="flex h-14 w-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Menu className="size-5" />
-              Lainnya
-            </button>
-          </li>
-        </ul>
-      </nav>
+      {/* Floating Bottom Mobile MacOS Dock */}
+      <MobileDockNav
+        items={menu.filter((item) => item.mobile)}
+        onOpenMore={() => setMoreOpen(true)}
+      />
 
       {/* Modal Pengatur Efek Kaca */}
       <GlassAdjustModal open={adjustGlassOpen} onClose={() => setAdjustGlassOpen(false)} />
@@ -311,26 +296,6 @@ function SidebarLink({ item }: { item: MenuItem }) {
     >
       <item.icon className="size-5 shrink-0" />
       <span>{item.label}</span>
-    </NavLink>
-  )
-}
-
-function BottomLink({ item }: { item: MenuItem }) {
-  return (
-    <NavLink
-      to={item.path}
-      end={item.path === '/'}
-      className={({ isActive }) =>
-        cn(
-          'relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted-foreground transition-colors',
-          isActive
-            ? 'text-primary font-bold before:absolute before:top-1 before:size-1.5 before:rounded-full before:bg-gold-500'
-            : 'hover:text-foreground',
-        )
-      }
-    >
-      <item.icon className="size-5" />
-      <span className="max-w-full truncate px-1">{item.label}</span>
     </NavLink>
   )
 }

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
+  GLASS_PRESETS,
+  initGlassTheme,
   loadGlassSettings,
   saveGlassSettings,
   loadWallpaper,
@@ -10,6 +12,10 @@ import {
 describe('Glass Theme State Manager', () => {
   beforeEach(() => {
     localStorage.clear()
+    document.documentElement.style.removeProperty('--gw-blur')
+    document.documentElement.style.removeProperty('--gw-opacity')
+    document.documentElement.style.removeProperty('--gw-saturation')
+    document.documentElement.style.removeProperty('--gw-edge')
   })
 
   it('mengembalikan nilai bawaan jika localStorage kosong', () => {
@@ -31,5 +37,17 @@ describe('Glass Theme State Manager', () => {
     expect(loadGlassSettings().blur).toBe(15)
     saveWallpaper('https://example.com/custom.jpg')
     expect(loadWallpaper()).toBe('https://example.com/custom.jpg')
+  })
+
+  it('initGlassTheme menerapkan preset Solid tersimpan ke DOM saat halaman dimuat ulang', () => {
+    const solid = GLASS_PRESETS.find((p) => p.id === 'solid')!
+    localStorage.setItem('takka_glass_settings', JSON.stringify(solid.value))
+
+    initGlassTheme()
+
+    expect(document.documentElement.style.getPropertyValue('--gw-blur')).toBe(`${solid.value.blur}px`)
+    expect(document.documentElement.style.getPropertyValue('--gw-opacity')).toBe(`${solid.value.opacity}`)
+    expect(document.documentElement.style.getPropertyValue('--gw-saturation')).toBe(`${solid.value.saturation}`)
+    expect(document.documentElement.style.getPropertyValue('--gw-edge')).toBe(`${solid.value.edge}`)
   })
 })

@@ -80,7 +80,7 @@ function StatTile({ label, value, hint, to, icon: Icon, tone }: StatTileProps) {
   return (
     <Link
       to={to}
-      className="gw-panel gw-glass group flex min-w-0 flex-col justify-between gap-4 rounded-[24px] border border-white/20 p-5 shadow-xl backdrop-blur-xl transition-all duration-200 hover:border-white/35 hover:scale-[1.01] active:scale-[0.98]"
+      className="gw-panel gw-glass group flex min-w-0 flex-col justify-between gap-4 rounded-[24px] border border-white/20 p-5 shadow-xl transition-all duration-200 hover:border-white/35 hover:scale-[1.01] active:scale-[0.98]"
     >
       <div className="flex items-center justify-between">
         <span
@@ -116,7 +116,7 @@ function Section({ title, trailing, className, children }: { title: string; trai
   )
 }
 
-const listCard = 'gw-panel gw-glass overflow-hidden rounded-[24px] border border-white/20 shadow-xl backdrop-blur-xl'
+const listCard = 'gw-panel gw-glass overflow-hidden rounded-[24px] border border-white/20 shadow-xl'
 
 /** Kehadiran hari ini dengan layout Bento Grid 21st.dev */
 export function DashboardPage() {
@@ -178,7 +178,7 @@ export function DashboardPage() {
         {/* Main Attendance Hero Card */}
         <Link
           to="/absensi"
-          className="gw-panel gw-glass group relative col-span-1 md:col-span-2 isolate flex min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-[26px] border border-white/20 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-white/35 hover:scale-[1.005] active:scale-[0.99]"
+          className="gw-panel gw-glass group relative col-span-1 md:col-span-2 isolate flex min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-[26px] border border-white/20 p-6 shadow-2xl transition-all duration-300 hover:border-white/35 hover:scale-[1.005] active:scale-[0.99]"
         >
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-steel-500 via-gold-400 to-steel-500 opacity-80" />
 

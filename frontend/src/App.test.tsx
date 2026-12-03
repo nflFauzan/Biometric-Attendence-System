@@ -211,7 +211,7 @@ describe('App', () => {
     expect(within(dialog).getByText('Akun & Sesi')).toBeInTheDocument()
   })
 
-  it('menyediakan tombol Atur Kaca dan modal pengatur efek kaca 21st dev', async () => {
+  it('menyediakan tombol Atur Kaca, jam realtime, dan modal pengatur efek kaca 21st dev', async () => {
     mockFetch({
       'GET /api/auth/me': () => ({ status: 200, body: me('OWNER') }),
       'GET /api/employees': () => ({ status: 200, body: [] }),
@@ -221,7 +221,12 @@ describe('App', () => {
     renderApp('/')
     const adjustBtn = await screen.findByRole('button', { name: /Atur Kaca/i })
     expect(adjustBtn).toBeInTheDocument()
+    expect(screen.getByLabelText(/Waktu sekarang/i)).toBeInTheDocument()
     fireEvent.click(adjustBtn)
-    expect(await screen.findByRole('dialog', { name: /Sesuaikan Efek Kaca/i })).toBeInTheDocument()
+    const dialog = await screen.findByRole('dialog', { name: /Sesuaikan Efek Kaca/i })
+    expect(dialog).toBeInTheDocument()
+    const solidBtn = within(dialog).getByRole('button', { name: 'Solid' })
+    fireEvent.click(solidBtn)
+    expect(solidBtn).toHaveAttribute('aria-pressed', 'true')
   })
 })
