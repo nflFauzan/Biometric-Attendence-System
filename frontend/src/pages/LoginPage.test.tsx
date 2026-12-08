@@ -126,4 +126,44 @@ describe('LoginPage', () => {
     expect(formCard).not.toBeNull()
     expect(formCard).toHaveClass('gw-glass')
   })
+
+  it('dapat menampilkan dan menyembunyikan password tanpa men-submit form', () => {
+    mockFetch({ 'GET /api/auth/me': () => ({ status: 401 }) })
+    renderLogin()
+
+    const passwordInput = screen.getByLabelText('Password') as HTMLInputElement
+    fireEvent.change(passwordInput, { target: { value: 'rahasia-123' } })
+
+    const toggleButton = screen.getByRole('button', { name: 'Tampilkan password' })
+    expect(passwordInput).toHaveAttribute('type', 'password')
+    expect(toggleButton).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(toggleButton)
+    expect(passwordInput).toHaveAttribute('type', 'text')
+    expect(passwordInput.value).toBe('rahasia-123')
+    expect(screen.getByRole('button', { name: 'Sembunyikan password' })).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sembunyikan password' }))
+    expect(passwordInput).toHaveAttribute('type', 'password')
+    expect(screen.getByRole('button', { name: 'Tampilkan password' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('tetap mengirim password yang benar saat password ditampilkan', async () => {
+    const fetchFn = mockFetch({
+      'GET /api/auth/me': () => ({ status: 401 }),
+      'GET /api/auth/csrf': () => ({ status: 200, body: {} }),
+      'POST /api/auth/login': () => ({
+        status: 200,
+        body: { username: 'owner', role: 'OWNER', employeeId: null, employeeName: null, mustChangePassword: false },
+      }),
+    })
+    renderLogin()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tampilkan password' }))
+    submit('owner', 'rahasia-123')
+
+    expect(await screen.findByText('Dasbor')).toBeInTheDocument()
+    const loginCall = fetchFn.mock.calls.find(([url, init]) => url === '/api/auth/login' && init?.method === 'POST')
+    expect(JSON.parse(loginCall?.[1]?.body as string)).toEqual({ username: 'owner', password: 'rahasia-123' })
+  })
 })
